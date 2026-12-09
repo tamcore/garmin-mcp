@@ -3,7 +3,7 @@ module github.com/tamcore/garmin-mcp
 go 1.27.5
 
 require (
-	github.com/modelcontextprotocol/go-sdk v1.8.0
+	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/muktihari/fit v0.28.8
 	github.com/prometheus/client_golang v1.25.0
 	github.com/spf13/cobra v1.10.2
