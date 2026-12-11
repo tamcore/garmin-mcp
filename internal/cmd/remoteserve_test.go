@@ -122,6 +122,25 @@ func TestRunRemoteServesAndStopsCleanly(t *testing.T) {
 	}
 }
 
+// A stop requested while the deployment is still being assembled is as graceful
+// as one requested while it serves.
+func TestRunRemoteTreatsAStopDuringStartupAsGraceful(t *testing.T) {
+	t.Parallel()
+
+	cfg := remoteConfig(t)
+	cfg.BindAddress = freeLoopbackAddress(t)
+	if err := cfg.Validate(); err != nil {
+		t.Fatalf("the configuration does not validate: %v", err)
+	}
+
+	ctx, stop := context.WithCancel(t.Context())
+	stop()
+
+	if err := runRemote(ctx, cfg, Options{Stdout: io.Discard, Stderr: io.Discard}); err != nil {
+		t.Errorf("runRemote returned %v, want nil for a context cancelled during startup", err)
+	}
+}
+
 // freeLoopbackAddress reserves and releases a loopback port, so the test binds an
 // address no other test in the package is using.
 func freeLoopbackAddress(t *testing.T) string {
