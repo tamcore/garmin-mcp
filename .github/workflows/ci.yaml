@@ -81,6 +81,8 @@ jobs:
           # under anything else needs a decision, not an automatic pass.
           # The LicenseRef is the PATENTS grant of golang.org/x modules.
           allow-licenses: Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MIT, LicenseRef-scancode-google-patent-license-golang
+          # The MCP SDK's CC-BY-4.0 covers its docs only; see internal/notices.
+          allow-dependencies-licenses: pkg:golang/github.com/modelcontextprotocol/go-sdk
 
   lint:
     name: Lint
