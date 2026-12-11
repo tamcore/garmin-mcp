@@ -22,7 +22,7 @@ concurrency:
 env:
   # Pinned tool versions. CI must never resolve a floating "latest".
   GOLANGCI_LINT_VERSION: v2.16.0 # renovate: datasource=github-releases depName=golangci/golangci-lint
-  GORELEASER_VERSION: v2.20.5 # renovate: datasource=github-releases depName=goreleaser/goreleaser
+  GORELEASER_VERSION: v2.20.6 # renovate: datasource=github-releases depName=goreleaser/goreleaser
   GOVULNCHECK_VERSION: v1.11.0 # renovate: datasource=go depName=golang.org/x/vuln
 
 jobs:
@@ -81,6 +81,8 @@ jobs:
           # under anything else needs a decision, not an automatic pass.
           # The LicenseRef is the PATENTS grant of golang.org/x modules.
           allow-licenses: Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MIT, LicenseRef-scancode-google-patent-license-golang
+          # The MCP SDK's CC-BY-4.0 covers its docs only; see internal/notices.
+          allow-dependencies-licenses: pkg:golang/github.com/modelcontextprotocol/go-sdk
 
   lint:
     name: Lint

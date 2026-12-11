@@ -120,7 +120,7 @@ artifact.
 | `github.com/google/jsonschema-go` | `v0.4.3` | `MIT` |
 | `github.com/google/uuid` | `v1.6.0` | `BSD-3-Clause` |
 | `github.com/mattn/go-isatty` | `v0.0.24` | `MIT` |
-| `github.com/modelcontextprotocol/go-sdk` | `v1.8.0` | `Apache-2.0 AND MIT` |
+| `github.com/modelcontextprotocol/go-sdk` | `v1.9.1` | `Apache-2.0 AND MIT` |
 | `github.com/muktihari/fit` | `v0.28.8` | `BSD-3-Clause` |
 | `github.com/munnerz/goautoneg` | `v0.0.0-20191010083416-a7dc8b61c822` | `BSD-3-Clause` |
 | `github.com/ncruces/go-strftime` | `v1.1.0` | `MIT` |
@@ -152,7 +152,7 @@ artifact.
 | `modernc.org/libc` | `v1.80.1` | `BSD-3-Clause` |
 | `modernc.org/mathutil` | `v1.7.1` | `BSD-3-Clause` |
 | `modernc.org/memory` | `v1.12.1` | `BSD-3-Clause` |
-| `modernc.org/sqlite` | `v1.62.0` | `BSD-3-Clause` |
+| `modernc.org/sqlite` | `v1.64.0` | `BSD-3-Clause` |
 
 43 modules. Every licence was read from the module cache;
 none was inferred.
@@ -451,7 +451,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### `github.com/modelcontextprotocol/go-sdk` v1.8.0
+### `github.com/modelcontextprotocol/go-sdk` v1.9.1
 
 SPDX identifier: `Apache-2.0 AND MIT`
 
@@ -3450,7 +3450,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 https://commons.wikimedia.org/wiki/File:Memory_infra_logo.png
 ```
 
-### `modernc.org/sqlite` v1.62.0
+### `modernc.org/sqlite` v1.64.0
 
 SPDX identifier: `BSD-3-Clause`
 

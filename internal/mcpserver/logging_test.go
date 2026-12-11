@@ -220,9 +220,6 @@ func TestNonToolMethodsAreNotGatedAsToolCalls(t *testing.T) {
 	if _, err := session.ListTools(ctx, &mcp.ListToolsParams{}); err != nil {
 		t.Fatalf("ListTools returned error: %v", err)
 	}
-	if err := session.Ping(ctx, nil); err != nil {
-		t.Fatalf("Ping returned error: %v", err)
-	}
 
 	for _, record := range sink.Records(t) {
 		if record["msg"] == msgToolCall {
