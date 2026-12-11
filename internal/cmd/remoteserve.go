@@ -43,6 +43,9 @@ func runRemote(ctx context.Context, cfg config.Config, opts Options) error {
 		Commit:  opts.BuildInfo.Commit,
 	})
 	if err != nil {
+		if isGracefulStop(ctx, err) {
+			return nil
+		}
 		return err
 	}
 	defer func() {
