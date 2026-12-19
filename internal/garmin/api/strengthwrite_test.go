@@ -24,7 +24,7 @@ func newStrengthWrites(t *testing.T, h harness) *api.StrengthWrites {
 // savedSetsBody is the set list Garmin reports after a successful replace. It
 // matches sampleSet, so the verification passes.
 const savedSetsBody = `{"exerciseSets":[{"setType":"ACTIVE","repetitionCount":10,` +
-	`"weight":20000.0,"exercises":[{"category":"SQUAT","name":"BACK_SQUAT"}],` +
+	`"weight":20000.0,"exercises":[{"category":"SQUAT","name":"BACK_SQUAT","probability":100}],` +
 	`"startTime":"2026-01-31T09:00:00.0","unknownBlock":{"x":1}}]}`
 
 // TestReplaceSetsWritesThenReadsBack is the verify-after-write test for the happy
@@ -56,6 +56,12 @@ func TestReplaceSetsWritesThenReadsBack(t *testing.T) {
 			requests[0].Method, requests[1].Method)
 	}
 
+	checkStrengthWriteBody(t, requests[0].Body)
+}
+
+func checkStrengthWriteBody(t *testing.T, data []byte) {
+	t.Helper()
+
 	var body struct {
 		ActivityID int64 `json:"activityId"`
 		Sets       []struct {
@@ -65,12 +71,13 @@ func TestReplaceSetsWritesThenReadsBack(t *testing.T) {
 			Reps      int     `json:"repetitionCount"`
 			Weight    float64 `json:"weight"`
 			Exercises []struct {
-				Category string  `json:"category"`
-				Name     *string `json:"name"`
+				Category    string  `json:"category"`
+				Name        *string `json:"name"`
+				Probability int     `json:"probability"`
 			} `json:"exercises"`
 		} `json:"exerciseSets"`
 	}
-	if err := json.Unmarshal(requests[0].Body, &body); err != nil {
+	if err := json.Unmarshal(data, &body); err != nil {
 		t.Fatalf("Unmarshal(body) = %v", err)
 	}
 	if len(body.Sets) != 1 {
@@ -85,7 +92,11 @@ func TestReplaceSetsWritesThenReadsBack(t *testing.T) {
 		t.Errorf("startTime = %q, want the UTC set layout", set.StartTime)
 	}
 	if len(set.Exercises) != 1 || set.Exercises[0].Category != categorySquat {
-		t.Errorf("exercises = %+v, want the category carried through", set.Exercises)
+		t.Fatalf("exercises = %+v, want the category carried through", set.Exercises)
+	}
+
+	if got := set.Exercises[0].Probability; got != 100 {
+		t.Errorf("exercise probability = %d, want 100 for an explicit name", got)
 	}
 
 	// Garmin refuses the whole write with "Activity ID should not be Null in the
@@ -110,6 +121,8 @@ func TestReplaceSetsReportsAMismatchRatherThanSuccess(t *testing.T) {
 			`"weight":20000.0,"exercises":[{"category":"SQUAT","name":"BACK_SQUAT"}]}]}`,
 		"the weight changed": `{"exerciseSets":[{"setType":"ACTIVE","repetitionCount":10,` +
 			`"weight":15000.0,"exercises":[{"category":"SQUAT","name":"BACK_SQUAT"}]}]}`,
+		"zero confidence hides the name": `{"exerciseSets":[{"setType":"ACTIVE","repetitionCount":10,` +
+			`"weight":20000.0,"exercises":[{"category":"SQUAT","name":"BACK_SQUAT","probability":0}]}]}`,
 		"the exercise changed": `{"exerciseSets":[{"setType":"ACTIVE","repetitionCount":10,` +
 			`"weight":20000.0,"exercises":[{"category":"SQUAT","name":"FRONT_SQUAT"}]}]}`,
 		"the set type changed": `{"exerciseSets":[{"setType":"REST","repetitionCount":10,` +
