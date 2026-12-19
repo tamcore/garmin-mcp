@@ -69,8 +69,9 @@ type setBody struct {
 // exerciseBody is the recognized exercise of one set. Garmin accepts a null name
 // under a known category, which is why the name is a pointer.
 type exerciseBody struct {
-	Category string  `json:"category"`
-	Name     *string `json:"name"`
+	Category    string  `json:"category"`
+	Name        *string `json:"name"`
+	Probability int     `json:"probability,omitempty"`
 }
 
 // renderSets turns validated sets into the replace-all document.
@@ -89,6 +90,11 @@ func renderSets(id client.ID, sets []StrengthSet) any {
 		Sets       []setBody `json:"exerciseSets"`
 	}{ActivityID: id.Int64(), Sets: rendered}
 }
+
+// Connect sends 100 for a manually chosen exercise. Without it Garmin can
+// store the name at zero confidence and display "Unknown" in the set list.
+// Source: https://github.com/drkostas/hevy2garmin/issues/325
+const explicitExerciseProbability = 100
 
 // renderSet renders one set.
 func renderSet(set StrengthSet) setBody {
@@ -110,6 +116,7 @@ func renderSet(set StrengthSet) setBody {
 	if set.ExerciseName != "" {
 		name := set.ExerciseName
 		exercise.Name = &name
+		exercise.Probability = explicitExerciseProbability
 	}
 	body.Exercises = []exerciseBody{exercise}
 	return body
@@ -248,6 +255,10 @@ func compareExercise(want StrengthSet, got ExerciseSet) error {
 	if !present || normalizeExerciseKey(name) != want.ExerciseName {
 		return fmt.Errorf("%w: the saved exercise name differs from the written one",
 			client.ErrMalformedPayload)
+	}
+	// Some responses omit confidence. An explicit zero hides even a matching name.
+	if probability, ok := exercises[0].Probability.Float64(); ok && probability <= 0 {
+		return fmt.Errorf("%w: the saved exercise has no confidence", client.ErrMalformedPayload)
 	}
 	return nil
 }
